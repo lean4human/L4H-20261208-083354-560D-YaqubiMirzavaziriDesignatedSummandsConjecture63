@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each component, exactly one occurrence of every part size present is marked. Different choices of the marked occurrence count separately.",
+      "id": "designated-occurrences",
+      "lean_fragment": "Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ordered $k$-tuples of partitions of total size $m$ with designated summands.",
+      "id": "ordered-size-assignment",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A_k(m)$ count",
+      "id": "tuple-cardinality",
+      "lean_fragment": "Nat.card (YaqubiMirzavaziri63.MarkedTuple k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$3^5\\mid A_6(12n+10)$ for every integer $n\\ge 0$",
+      "id": "universal-divisibility",
+      "lean_fragment": "(∀ n : ℕ, 3 ^ 5 ∣ YaqubiMirzavaziri63.A 6 (12 * n + 10))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$3^6\\nmid A_6(12n+10)$ for at least one integer $n\\ge 0$",
+      "id": "common-exponent-sharpness",
+      "lean_fragment": "(∃ n : ℕ, ¬ 3 ^ 6 ∣ YaqubiMirzavaziri63.A 6 (12 * n + 10))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fdf999bf00f9979dbee39df4c69f0584c4a72883",
+  "reading": {
+    "en": {
+      "contribution": "The target states that 243 divides every term of this progression and that some term fails divisibility by 729, giving the exact common power of three.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri proposed Conjecture 6.3. Remark 6.6 in arXiv:2611.05623v2 credits Hao Xiao, whose Theorem 1(1) at DOI 10.5281/zenodo.24621558 gives the written proof of both clauses.",
+      "motivation": "Yaqubi and Mirzavaziri found unusually deep divisibility along the progression 12n + 10 for six ordered designated partitions.",
+      "statement": "Prove that the largest power of $3$ dividing every term $A_6(12n+10)$ for $n\\ge 0$ is $3^5$. That is, $3^5\\mid A_6(12n+10)$ for every integer $n\\ge 0$, and $3^6\\nmid A_6(12n+10)$ for at least one integer $n\\ge 0$.",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.3 on exact 3-adic divisibility for six-tuples of designated partitions"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求各项均被 243 整除，并要求至少一项不能被 729 整除，从而确定最大公共三幂。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 提出猜想 6.3。arXiv:2611.05623v2 的注 6.6 归功于 Hao Xiao，其 DOI 10.5281/zenodo.24621558 所载定理 1(1) 证明了两项结论。",
+      "motivation": "Yaqubi 与 Mirzavaziri 在六元标记分拆的计数中发现了进程 12n + 10 上的高次三幂整除现象。",
+      "statement": "证明序列 $A_6(12n+10)$（$n\\ge 0$）各项的最大公共三幂为 $3^5$。也就是对每个非负整数 $n$ 都有 $3^5\\mid A_6(12n+10)$，且存在非负整数 $n$ 使 $3^6\\nmid A_6(12n+10)$。",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.3：六元标记分拆计数的精确三幂整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083354-560D-YaqubiMirzavaziriDesignatedSummandsConjecture63",
+  "review_scope": {
+    "boundary_cases": "The first degree is ten. The first coefficient is 384183 and the degree 22 coefficient is 6635911068 with remainder 486 modulo 729.",
+    "correspondence": {
+      "conclusion": "The conjunction of divisibility by 243 everywhere and failure of divisibility by 729 somewhere states the largest common power of three.",
+      "correspondence": "The frozen manuscript and both language payloads state the two directions explicitly. The Lean definitions and both conjuncts agree with those statements.",
+      "definitions": "Section 2, Definition 2.1 and its preceding paragraph describe the count of ordered marked partitions of fixed total size, with one mark per distinct part size in each component.",
+      "hypotheses": "The only varying index in the target is n in the natural numbers, and the number of components is fixed at six.",
+      "reviewer": "site-review-HV_OJM4v-gF7hetgAienBfgrgDaJvg8lr8wVBWOZGjQ",
+      "scope": "The proposition covers all of Conjecture 6.3, including sharpness. The other progressions of Conjecture 6.4 remain separate statements.",
+      "source_statement": "ArXiv:2611.05623v2, Section 6, Conjecture 6.3 on printed page 19 gives universal divisibility and its exact common exponent."
+    },
+    "dependencies": "Definition 2.1 supplies the count and eta quotient. Xiao’s Theorem 1(1) and Section 3 give the written proof. The pinned Lean coefficient identification was compiled independently against the frozen target.",
+    "domains": "The count has natural values. The index is nonnegative, component sizes can vanish, and all positive part sizes may occur.",
+    "nonvacuity": "Each degree admits a tuple with a one-part partition in one selected coordinate and empty partitions elsewhere, and the resulting tuple type is finite.",
+    "preparer": "site-publication-fdf999bf00f9979dbee39df4c69f0584c4a72883",
+    "reviewer": "site-review-HV_OJM4v-gF7hetgAienBfgrgDaJvg8lr8wVBWOZGjQ",
+    "source_sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60",
+    "target_digest": "1b75e1bd6ba24433d4af041751415c9371780055d3dc054e4b385d98df86109e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "arXiv:2611.05623v2, §6, Conjecture 6.3, printed p. 19. Definition 2.1 is in §2, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.3. Their Remark 6.6 credits Hao Xiao with the proof by Radu’s algorithm. Xiao’s Theorem 1(1) proves both parts for the full stated range. Section 3 uses the Radu–Sellers lemma to extend divisibility checked for 0 ≤ n ≤ 48 to all n ≥ 0 and gives A_6(22) = 6,635,911,068 at n = 1 as a witness that 3^6 fails to divide a term.",
+    "revision": "fdf999bf00f9979dbee39df4c69f0584c4a72883",
+    "sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60"
+  },
+  "source_digest": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60",
+  "sources": {
+    "README.md": {
+      "sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- A partition with one designated occurrence of each part size present. -/\ndef YaqubiMirzavaziri63.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions of total size `m`, with empty components allowed. -/\ndef YaqubiMirzavaziri63.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri63.MarkedPartition (sizes.1 i.1)\n\n/-- The count `A_k(m)` of Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri63.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri63.MarkedTuple k m)\n\n/-- Yaqubi–Mirzavaziri, arXiv:2611.05623v2, Conjecture 6.3. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ^ 5 ∣ YaqubiMirzavaziri63.A 6 (12 * n + 10)) ∧\n  (∃ n : ℕ, ¬ 3 ^ 6 ∣ YaqubiMirzavaziri63.A 6 (12 * n + 10))\n",
+    "state": "preparing",
+    "target_digest": "1b75e1bd6ba24433d4af041751415c9371780055d3dc054e4b385d98df86109e"
+  },
+  "target_id": "proposition"
+}

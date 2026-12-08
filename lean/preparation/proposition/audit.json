@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An absent part size contributes no factor. The empty partition has exactly one empty marking.",
+      "clause": "designated-occurrences",
+      "conclusion": "The dependent sum records the partition together with exactly one mark for every distinct part size that occurs.",
+      "definitions": "The multiset of parts gives multiplicities. Fin of the positive multiplicity indexes the separately counted choices in each block.",
+      "dependencies": "Matches the paragraph preceding Definition 2.1 and Figure 1 in the original paper.",
+      "hypotheses": "Nat.Partition represents partitions into positive parts with the prescribed sum. The original A model allows even and odd part sizes.",
+      "nonvacuity": "Every occurring size has positive multiplicity, so each factor has at least one choice.",
+      "quantifiers": "A marking is chosen independently for each part size occurring in each component.",
+      "scope_and_credit": "Uses the designated-summand definition recalled by Daniel Yaqubi and Madjid Mirzavaziri and attributed in their introduction to Andrews, Lewis, and Lovejoy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Component sizes can vanish. In the target the total size starts at ten, at n equal to zero.",
+      "clause": "ordered-size-assignment",
+      "conclusion": "The tuple construction counts different orderings through the component indices and imposes total size m.",
+      "definitions": "The finite-support antidiagonal on range k supplies precisely the assignments of natural sizes of sum m. The dependent function on range k supplies the components.",
+      "dependencies": "Uses the ordered marked partitions of Definition 2.1 and the preceding description.",
+      "hypotheses": "Definition 2.1 specifies k at least one. The conjecture specializes k to six.",
+      "nonvacuity": "One component can carry a one-part partition of size m and all other components can be empty for each degree in the progression.",
+      "quantifiers": "Each tuple has exactly k indexed components, and each component receives its own size.",
+      "scope_and_credit": "The tuple definition in both language versions matches Yaqubi and Mirzavaziri’s unrestricted A model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite cardinality accounts for empty components and for every allowed marking of repeated parts.",
+      "clause": "tuple-cardinality",
+      "conclusion": "The cardinality agrees with the A count in Definition 2.1 and therefore with the coefficient used in Xiao’s proof.",
+      "definitions": "Nat.card counts the finite type of ordered marked tuples. The independently checked finite-type identification connects this cardinality to the coefficient of the kth power of the eta product.",
+      "dependencies": "Independently compiled against the frozen target and the pinned TrureTuring theorem DesignatedSummands.marked_count_coeff.",
+      "hypotheses": "The cardinality uses fixed total size m and the same marking convention for every component.",
+      "nonvacuity": "The tuple type is finite by the finite antidiagonal and finite component types, and it is inhabited at the degrees used in this conjecture.",
+      "quantifiers": "A is evaluated at k equal to six and at each natural degree specified by the conjecture.",
+      "scope_and_credit": "Yaqubi and Mirzavaziri supply Definition 2.1. The coefficient bridge is from the pinned TrureTuring development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Includes n equal to zero and covers all later terms, with no upper cutoff in the Lean proposition.",
+      "clause": "universal-divisibility",
+      "conclusion": "Its divisibility assertion is equivalent to zero residue modulo 243 at every term.",
+      "definitions": "The first conjunct applies divisibility by 243 to A at six ordered components and total size 12n + 10.",
+      "dependencies": "Xiao’s Theorem 1(1) uses the Radu–Sellers bound 289/6 and verifies all 49 coefficients through n equal to 48 before extending to all n.",
+      "hypotheses": "The progression has no extra residue, parity, or size hypothesis on n.",
+      "nonvacuity": "The progression is infinite and the count is positive at each term. The first coefficient is 384183.",
+      "quantifiers": "The universal quantifier ranges over all natural n, which are the nonnegative integers in Conjecture 6.3.",
+      "scope_and_credit": "Conjecture 6.3 is by Daniel Yaqubi and Madjid Mirzavaziri. Remark 6.6 credits Hao Xiao with the written proof of this assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the coefficient has valuation six. The witness occurs at n equal to one, at degree 22.",
+      "clause": "common-exponent-sharpness",
+      "conclusion": "Any power of three larger than 243 is a multiple of 729, so no larger power can divide every term.",
+      "definitions": "The index lies in the same progression, with the same six-component counting definition and base three.",
+      "dependencies": "Uses the sharpness calculation in Xiao’s Section 3, with the counting function of Definition 2.1.",
+      "hypotheses": "The universal first conjunct and the existential second conjunct jointly characterize the largest common power.",
+      "nonvacuity": "Xiao gives A_6(22) equal to 6635911068, with remainder 486 modulo 729. Independent integer computation gives the same value.",
+      "quantifiers": "The existential quantifier ranges over natural n. A single failure of divisibility by 729 is sufficient.",
+      "scope_and_credit": "The exactness clause is part of Yaqubi and Mirzavaziri’s Conjecture 6.3. Hao Xiao proves it in Theorem 1(1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68d42ef489d695f2900762730c2f53e0babe07b8657c1f094d911faec0eacb8a",
+  "repository": "lean4human/L4H-20261208-083354-560D-YaqubiMirzavaziriDesignatedSummandsConjecture63",
+  "reviewer_operation": "site-review-HV_OJM4v-gF7hetgAienBfgrgDaJvg8lr8wVBWOZGjQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 2.1 supplies the unrestricted ordered tuple count. Conjecture 6.3 fixes k equal to six and the progression 12n + 10, and asks for the exact common power of three. Both conjuncts and the entire range are present. Remark 6.6 and the cited Xiao note give the written resolution with matching hypotheses and scope.",
+  "source_digest": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60",
+  "target_id": "proposition"
+}
