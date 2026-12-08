@@ -24,6 +24,30 @@
           "value": "该结论确定了此进程中六元标记分拆计数的统一三幂整除性。首项的 $3$ 进赋值为 $6$，第二项达到公共下界 $5$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first degree is ten. The first coefficient is 384183 and the degree 22 coefficient is 6635911068 with remainder 486 modulo 729.",
+        "correspondence": {
+          "conclusion": "The conjunction of divisibility by 243 everywhere and failure of divisibility by 729 somewhere states the largest common power of three.",
+          "correspondence": "The frozen manuscript and both language payloads state the two directions explicitly. The Lean definitions and both conjuncts agree with those statements.",
+          "definitions": "Section 2, Definition 2.1 and its preceding paragraph describe the count of ordered marked partitions of fixed total size, with one mark per distinct part size in each component.",
+          "hypotheses": "The only varying index in the target is n in the natural numbers, and the number of components is fixed at six.",
+          "reviewer": "site-review-HV_OJM4v-gF7hetgAienBfgrgDaJvg8lr8wVBWOZGjQ",
+          "scope": "The proposition covers all of Conjecture 6.3, including sharpness. The other progressions of Conjecture 6.4 remain separate statements.",
+          "source_statement": "ArXiv:2611.05623v2, Section 6, Conjecture 6.3 on printed page 19 gives universal divisibility and its exact common exponent."
+        },
+        "dependencies": "Definition 2.1 supplies the count and eta quotient. Xiao’s Theorem 1(1) and Section 3 give the written proof. The pinned Lean coefficient identification was compiled independently against the frozen target.",
+        "domains": "The count has natural values. The index is nonnegative, component sizes can vanish, and all positive part sizes may occur.",
+        "evidence": {
+          "audit_sha256": "0ac5a32f4720ecae4ed7970a13295cb8eb1420b9f411c9be6afbc310c80482c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68d42ef489d695f2900762730c2f53e0babe07b8657c1f094d911faec0eacb8a"
+        },
+        "nonvacuity": "Each degree admits a tuple with a one-part partition in one selected coordinate and empty partitions elsewhere, and the resulting tuple type is finite.",
+        "preparer": "site-publication-fdf999bf00f9979dbee39df4c69f0584c4a72883",
+        "reviewer": "site-review-HV_OJM4v-gF7hetgAienBfgrgDaJvg8lr8wVBWOZGjQ",
+        "source_sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60",
+        "target_digest": "1b75e1bd6ba24433d4af041751415c9371780055d3dc054e4b385d98df86109e"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "fdf999bf00f9979dbee39df4c69f0584c4a72883",
         "sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b75e1bd6ba24433d4af041751415c9371780055d3dc054e4b385d98df86109e"
     }
   }
