@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083354-560D-YaqubiMirzavaziriDesignatedSummandsConjecture63",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the largest power of $3$ dividing every term $A_6(12n+10)$ for $n\\ge 0$ is $3^5$. That is, $3^5\\mid A_6(12n+10)$ for every integer $n\\ge 0$, and $3^6\\nmid A_6(12n+10)$ for at least one integer $n\\ge 0$.",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.3 on exact 3-adic divisibility for six-tuples of designated partitions",
+          "value": "The result determines the uniform $3$-adic divisibility of the marked six-tuple count in this progression. The first term has valuation $6$ and the second attains the common bound $5$."
+        },
+        "zh": {
+          "statement": "证明序列 $A_6(12n+10)$（$n\\ge 0$）各项的最大公共三幂为 $3^5$。也就是对每个非负整数 $n$ 都有 $3^5\\mid A_6(12n+10)$，且存在非负整数 $n$ 使 $3^6\\nmid A_6(12n+10)$。",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.3：六元标记分拆计数的精确三幂整除性",
+          "value": "该结论确定了此进程中六元标记分拆计数的统一三幂整除性。首项的 $3$ 进赋值为 $6$，第二项达到公共下界 $5$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "arXiv:2611.05623v2, §6, Conjecture 6.3, printed p. 19. Definition 2.1 is in §2, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.3. Their Remark 6.6 credits Hao Xiao with the proof by Radu’s algorithm. Xiao’s Theorem 1(1) proves both parts for the full stated range. Section 3 uses the Radu–Sellers lemma to extend divisibility checked for 0 ≤ n ≤ 48 to all n ≥ 0 and gives A_6(22) = 6,635,911,068 at n = 1 as a witness that 3^6 fails to divide a term.",
+        "revision": "fdf999bf00f9979dbee39df4c69f0584c4a72883",
+        "sha256": "4e2bc204f33e07dc4997425c31cbb07d59f215293f754eb2459c47200575be60"
+      },
+      "state": "preparing",
+      "target_digest": "1b75e1bd6ba24433d4af041751415c9371780055d3dc054e4b385d98df86109e"
+    }
+  }
 }
